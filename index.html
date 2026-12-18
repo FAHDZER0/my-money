@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>SMS Bank Tracker</title>
 <meta name="claude:search" content="A friendly, private money dashboard for National Bank of Egypt SMS messages. Upload an SMS Backup &amp; Restore XML file and get a plain-language summary, animated charts of spending by month, category, weekday and time of day, balance history, and personalised saving tips with a what-if savings slider. Similar to a budgeting app. All data stays in the browser.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4f46e5"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f5fb;--card:#fff;--tx:#18202e;--mu:#667389;--bd:#e4e8f1;--ac:#4f46e5;--ac2:#7c3aed;--gr:#16a34a;--rd:#e5484d;--am:#f59e0b;--sh:0 4px 18px rgba(30,40,90,.07)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1220;--card:#161b2e;--tx:#e9edf8;--mu:#93a0bd;--bd:#262d45;--ac:#818cf8;--ac2:#a78bfa;--gr:#34d17a;--rd:#ff6b72;--am:#fbbf24;--sh:none}}
@@ -37,7 +37,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;text-
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class="w">
 <div class="top"><div><h1>💳 My Money</h1><div class="sub" id="sub" style="margin:0">Private: your file never leaves this device</div></div>
-<div><button id="theme" title="Dark / light">◐</button> <button class="p" onclick="$('#f').click()">Upload SMS file</button><input id="f" type="file" accept=".xml,text/xml" class="hide"> <button id="clr" class="hide">Clear saved</button></div></div>
+<div><button id="theme" title="Dark / light">◐</button> <button id="inst" class="hide">📲 Install app</button> <button class="p" onclick="$('#f').click()">Upload SMS file</button><input id="f" type="file" accept=".xml,text/xml" class="hide"> <button id="clr" class="hide">Clear saved</button></div></div>
 <div id="intro" class="drop"><div style="font-size:44px">📂</div><h2>Drop your SMS backup file here</h2><div class="mu">It’s the .xml file from “SMS Backup &amp; Restore”. Or tap Upload.</div>
 <div class="steps"><span>1️⃣ Back up your SMS</span><span>2️⃣ Drop the file here</span><span>3️⃣ See where your money goes</span></div><div id="err" class="out"></div></div>
 <div id="app" class="hide">
@@ -198,4 +198,6 @@ function render(){
  $('#more').style.display=L.length>lim?'':'none';cu()}
 $('#csv').onclick=()=>{const rows=[['date','hour','type','channel','description','category','income','spent','balance']].concat(ALL.filter(t=>t.kind!=='declined').map(t=>[t.day,t.hr,t.kind,t.chan,t.party,catOfT(t),t.inc,t.sp,t.bal??'']));const s='\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(s);a.download='bank-transactions.csv';a.click()};
 (function(){const s=LD('nbeData');if(s)try{const r=JSON.parse(s);if(r.length)load(r,true)}catch(e){}})();
+let DP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;$('#inst').classList.remove('hide')});$('#inst').onclick=async()=>{if(!DP)return;DP.prompt();await DP.userChoice;DP=null;$('#inst').classList.add('hide')};addEventListener('appinstalled',()=>$('#inst').classList.add('hide'));
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')}catch(e){}
 </script></body></html>
