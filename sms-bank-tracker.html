@@ -170,6 +170,7 @@ function render(){
  const rc=Object.values(rg).filter(a=>a.length>=3&&a[0].cat!=='Transfers to people'&&a[0].cat!=='Cash / ATM').sort((a,b)=>b.length*b[0].sp-a.length*a[0].sp).slice(0,6);
  $('#rec').innerHTML=rc.length?rc.map(a=>{const g=(a[a.length-1].ts-a[0].ts)/864e5/(a.length-1);return `<div class="row"><span dir="auto">${esc(a[0].key)}</span><span>${f2(a[0].sp)} · ${a.length}× · every ~${Math.round(g)} days</span></div>`}).join(''):'<div class="mu">None found</div>';
  $('#big').innerHTML=hb(big.slice(0,7).map(t=>({l:t.key,v:t.sp,h:`${esc(t.key)} <b class="mu">${fd(t.day)}</b>`})),'var(--rd)');
+ 
  // quick facts
  const ms=ks.filter(k=>mm[k]&&mm[k].s>0).sort((a,b)=>mm[b].s-mm[a].s),mi=ks.filter(k=>mm[k]).sort((a,b)=>mm[b].i-mm[a].i),F=[];
  if(ms.length>1)F.push(['📈',`Your most expensive month was <b>${ml(ms[0])}</b> (${fmt(mm[ms[0]].s)} EGP). The cheapest was <b>${ml(ms[ms.length-1])}</b>.`],['💰',`Most money arrived in <b>${ml(mi[0])}</b> (${fmt(mm[mi[0]].i)} EGP).`]);
